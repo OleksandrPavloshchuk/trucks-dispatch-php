@@ -1,7 +1,5 @@
 <?php
 
-use PDO;
-
 class Database
 {
     public static function connect(): PDO {

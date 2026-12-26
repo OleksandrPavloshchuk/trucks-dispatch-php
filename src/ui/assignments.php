@@ -1,5 +1,5 @@
 <?php
-include_once __DIR__ . "/DispatchService.php";
+include_once __DIR__ . "/../services/DispatchService.php";
 $assignments = (new DispatchService())->getAssignments();
 ?>
 
@@ -10,7 +10,7 @@ $assignments = (new DispatchService())->getAssignments();
     <title>Розподілені вантажі</title>
 </head>
 <body>
-<a href="index.php">Головна сторінка</a>
+<a href="../index.php">Головна сторінка</a>
 <h1>Розподілені вантажі</h1>
 <hr/>
 <table>
@@ -33,10 +33,3 @@ $assignments = (new DispatchService())->getAssignments();
 </table>
 </body>
 </html>
-
-/* TODO use it
-function h(string $value): string
-{
-return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-}
-*/

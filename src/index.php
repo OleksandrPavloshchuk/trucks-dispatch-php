@@ -9,11 +9,11 @@
 <hr/>
 
 <ul>
-    <li><a href="new-truck.php">Прибула вантажівка</a></li>
-    <li><a href="new-cargo.php">Прибув вантаж</a></li>
-    <li><a href="assignments.php">Призначені замовлення</a></li>
-    <li><a href="free-trucks.php">Вільні вантажівки</a></li>
-    <li><a href="free-cargos.php">Вільні вантажі</a></li>
+    <li><a href="ui/new-truck.php">Прибула вантажівка</a></li>
+    <li><a href="ui/new-cargo.php">Прибув вантаж</a></li>
+    <li><a href="ui/assignments.php">Призначені замовлення</a></li>
+    <li><a href="ui/free-trucks.php">Вільні вантажівки</a></li>
+    <li><a href="ui/free-cargos.php">Вільні вантажі</a></li>
 </ul>
 </body>
 </html>

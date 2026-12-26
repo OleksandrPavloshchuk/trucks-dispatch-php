@@ -1,13 +1,13 @@
 <?php
 
-include_once __DIR__ . "/domain/Truck.php";
-include_once __DIR__ . "/domain/Cargo.php";
-include_once __DIR__ . "/domain/Assignment.php";
-include_once __DIR__ . "/events/input/TruckArrived.php";
-include_once __DIR__ . "/events/output/TruckWaits.php";
-include_once __DIR__ . "/events/input/CargoArrived.php";
-include_once __DIR__ . "/events/output/CargoWaits.php";
-include_once __DIR__ . "/events/output/AssignmentCreated.php";
+include_once __DIR__ . "/../domain/Truck.php";
+include_once __DIR__ . "/../domain/Cargo.php";
+include_once __DIR__ . "/../domain/Assignment.php";
+include_once __DIR__ . "/../events/input/TruckArrived.php";
+include_once __DIR__ . "/../events/output/TruckWaits.php";
+include_once __DIR__ . "/../events/input/CargoArrived.php";
+include_once __DIR__ . "/../events/output/CargoWaits.php";
+include_once __DIR__ . "/../events/output/AssignmentCreated.php";
 include_once __DIR__ . "/Database.php";
 include_once __DIR__ . "/Repository.php";
 

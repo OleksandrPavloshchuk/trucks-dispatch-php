@@ -1,6 +1,6 @@
 <?php
 $is_action = $_SERVER['REQUEST_METHOD'] === 'POST';
-$title = $is_action ? 'Вантажівку зареєстровано' : 'Прибула вантажівка';
+$title = $is_action ? 'Вантаж зареєстровано' : 'Прибув вантаж';
 ?>
 
 <!DOCTYPE html>
@@ -10,25 +10,25 @@ $title = $is_action ? 'Вантажівку зареєстровано' : 'Пр�
     <title><?= $title ?></title>
 </head>
 <body>
-<a href="index.php">Головна сторінка</a>
+<a href="../index.php">Головна сторінка</a>
 <h1><?= $title ?></h1>
 <hr/>
 
 <?php if ($is_action) {
     $name = $_POST["name"];
-    $capacity = $_POST["capacity"];
+    $weight = $_POST["weight"];
 
-    include_once __DIR__ . "/DispatchService.php";
+    include_once __DIR__ . "/../services/DispatchService.php";
 
-    $truck = new Truck($name, floatval($capacity));
-    $truckArrived = new TruckArrived($truck);
-    $registration_result = (new DispatchService())->registerTruck($truckArrived);
+    $cargo = new Cargo($name, floatval($weight));
+    $cargoArrived = new CargoArrived($cargo);
+    $registration_result = (new DispatchService())->registerCargo($cargoArrived);
 
-    function truckWaitsMessage(Truck $truck): string
+    function cargoWaitsMessage(Cargo $cargo): string
     {
-        $name = $truck->name;
-        $capacity = $truck->capacity;
-        return "Вантажівка \"$name\" вантажопідоймністю $capacity очікує призначення.";
+        $name = $cargo->name;
+        $weight = $cargo->weight;
+        return "Вантаж \"$name\" вагою $weight очікує призначення.";
     }
 
     function assignmentCreatedMessage(Assignment $assignment): string
@@ -41,10 +41,10 @@ $title = $is_action ? 'Вантажівку зареєстровано' : 'Пр�
         return "Вантаж \"$cargo_name\" вагою $weight призначено на вантажівку \"$truck_name\" вантажопідоймністю $capacity.";
     }
 
-    function message(AssignmentCreated|TruckWaits $registration_result): string
+    function message(AssignmentCreated|CargoWaits $registration_result): string
     {
-        return ($registration_result instanceof TruckWaits)
-                ? truckWaitsMessage($registration_result->truck)
+        return ($registration_result instanceof CargoWaits)
+                ? cargoWaitsMessage($registration_result->cargo)
                 : assignmentCreatedMessage($registration_result->assignment);
     }
 
@@ -57,10 +57,10 @@ $title = $is_action ? 'Вантажівку зареєстровано' : 'Пр�
             <input type="text" name="name"/>
         </label>
         <label>
-            Вантажопідйомність:
-            <input type="number" name="capacity"/>
+            Вага:
+            <input type="number" name="weight"/>
         </label>
-        <input type="submit" value="Зареєструвати вантажівку"/>
+        <input type="submit" value="Зареєструвати вантаж"/>
     </form>
 <?php } ?>
 
