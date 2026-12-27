@@ -55,9 +55,5 @@ use OpenApi\Attributes as OA;
 ## Generate OpenAPI
 
 ```shell
-./vendor/bin/openapi \
-    -b vendor/autoload.php \
-    -e vendor \
-    -o openapi.json \
-    .
+./vendor/bin/openapi -b vendor/autoload.php -e vendor -o src/openapi.json src
 ```
