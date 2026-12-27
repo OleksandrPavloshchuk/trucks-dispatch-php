@@ -10,6 +10,10 @@ use OpenApi\Attributes as OA;
     version: '0.0.0',
     title: 'API для застосунку розподілу вантажівок'
 )]
+#[OA\Server(
+    url: 'http://localhost:8180/',
+    description: 'Local development server'
+)]
 class ApiDocumentation
 {
 }
@@ -17,7 +21,7 @@ class ApiDocumentation
 class GetAssignmentsApiDocumentation
 {
     #[OA\Get(
-        path: '/api/assignments',
+        path: '/api/assignments.php',
         operationId: 'getAssignments',
         summary: 'Отримати список всіх замовлень',
         tags: ['Assignments'],
@@ -42,7 +46,7 @@ class GetAssignmentsApiDocumentation
 class GetFreeTrucksApiDocumentation
 {
     #[OA\Get(
-        path: '/api/free-trucks',
+        path: '/api/free-trucks.php',
         operationId: 'getFreeTrucks',
         summary: 'Отримати список вантажівок, для яких нема вантажів',
         tags: ['Trucks'],
@@ -67,7 +71,7 @@ class GetFreeTrucksApiDocumentation
 class GetFreeCargosApiDocumentation
 {
     #[OA\Get(
-        path: '/api/free-cargos',
+        path: '/api/free-cargos.php',
         operationId: 'getFreeCargos',
         summary: 'Отримати список вантажів, для яких нема вантажівок',
         tags: ['Cargos'],
@@ -92,7 +96,7 @@ class GetFreeCargosApiDocumentation
 class PostAddTruckApiDocumentation
 {
     #[OA\Post(
-        path: '/api/add-truck',
+        path: '/api/new-truck.php',
         operationId: 'addTruck',
         summary: 'Добавити нову вантажівку',
         requestBody: new OA\RequestBody(
@@ -120,7 +124,7 @@ class PostAddTruckApiDocumentation
 class PostAddCargoApiDocumentation
 {
     #[OA\Post(
-        path: '/api/add-cargo',
+        path: '/api/new-cargo.php',
         operationId: 'addCargo',
         summary: 'Добавити новий вантаж',
         requestBody: new OA\RequestBody(
